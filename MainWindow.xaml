@@ -1,0 +1,115 @@
+<Window x:Class="TopBar.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="澄"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Topmost="True"
+        ResizeMode="NoResize"
+        WindowStartupLocation="Manual"
+        ShowActivated="False"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display"
+        FontFamily="Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI"
+        FontSize="12" Typography.NumeralAlignment="Tabular">
+    <Grid x:Name="Host">
+    <Grid x:Name="Root" Background="#0D000000" MouseRightButtonDown="Root_MouseRightButtonDown">
+        <Grid x:Name="StripContent" Margin="10,0">
+            <Grid.Effect>
+                <DropShadowEffect BlurRadius="5" ShadowDepth="1" Opacity="0.55" Color="Black" />
+            </Grid.Effect>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Click="OpenSettings" Padding="6,2" ToolTip="打开设置"
+                    Style="{StaticResource GlassButton}" Background="Transparent" BorderThickness="0"
+                    Focusable="False" VerticalAlignment="Center" AutomationProperties.Name="打开澄的设置">
+                <StackPanel Orientation="Horizontal">
+                    <Image Width="18" Height="18" Source="/Assets/cheng.ico" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <TextBlock x:Name="LeftLabel" Text="澄" FontSize="13" FontWeight="SemiBold" Margin="6,0,0,0"
+                               VerticalAlignment="Center" Foreground="{DynamicResource StripInk}"/>
+                </StackPanel>
+            </Button>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Style="{StaticResource BarItemStyle}" ToolTip="网络速度（上传 / 下载）">
+                    <TextBlock x:Name="NetText"
+                               AutomationProperties.AutomationId="NetText"
+                               MinWidth="168"
+                               TextAlignment="Right"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource StripInk}"
+                               Text="↑ —  ↓ —" />
+                </Border>
+                <Border Width="1" Height="12" Margin="5,0" Background="#52E9F7FF"/>
+                <Border Style="{StaticResource BarItemStyle}" ToolTip="CPU 占用">
+                    <TextBlock x:Name="CpuText"
+                               AutomationProperties.AutomationId="CpuText"
+                               MinWidth="55"
+                               TextAlignment="Right"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource StripInk}"
+                               Text="CPU —" />
+                </Border>
+                <Border Style="{StaticResource BarItemStyle}" ToolTip="内存占用">
+                    <TextBlock x:Name="MemText"
+                               AutomationProperties.AutomationId="MemText"
+                               MinWidth="62"
+                               TextAlignment="Right"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource StripInk}"
+                               Text="内存 —" />
+                </Border>
+                <Border Width="1" Height="12" Margin="5,0" Background="#52E9F7FF"/>
+                <Border x:Name="VolItem"
+                        AutomationProperties.AutomationId="VolItem"
+                        AutomationProperties.Name="音量"
+                        Cursor="Hand"
+                        ToolTip="音量（点击调节）"
+                        MouseLeftButtonDown="VolItem_MouseLeftButtonDown"
+                        MouseLeave="VolItem_MouseLeave">
+                    <Border.Style>
+                        <Style BasedOn="{StaticResource BarItemStyle}" TargetType="Border">
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="{StaticResource ItemHoverBrush}"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <StackPanel x:Name="VolItemPanel" Orientation="Horizontal">
+                        <TextBlock x:Name="VolText"
+                                   AutomationProperties.AutomationId="VolText"
+                                   MinWidth="34"
+                                   TextAlignment="Right"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource StripInk}"
+                                   Text="—" />
+                    </StackPanel>
+                </Border>
+                <Border Width="1" Height="12" Margin="5,0" Background="#52E9F7FF"/>
+                <Border Style="{StaticResource BarItemStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="DateText"
+                                   AutomationProperties.AutomationId="DateText"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource StripMuted}" />
+                        <TextBlock x:Name="ClockText"
+                                   AutomationProperties.AutomationId="ClockText"
+                                   Margin="10,0,0,0" FontSize="13"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource StripInk}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+.idea/
+*.suo
+*.user
+*.pdb
+*.log
+*.tmp
+*.zip
+.env*
+settings.json
+weather.json
+desktop-layout.json
+todo.txt
